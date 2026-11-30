@@ -1,0 +1,33 @@
+{
+  "name": "instagram-watch-history",
+  "version": "0.1.0",
+  "description": "Parse the reels and posts you watched from Instagram's data export: URL, date, caption, creator and hashtags. Library and CLI, zero network.",
+  "keywords": ["instagram", "export", "takeout", "watch-history", "parser", "meta", "data-portability", "csv"],
+  "license": "MIT",
+  "author": "Pierre Rondeau",
+  "repository": { "type": "git", "url": "git+https://github.com/PierreRtec/instagram-watch-history.git" },
+  "homepage": "https://github.com/PierreRtec/instagram-watch-history#readme",
+  "bugs": "https://github.com/PierreRtec/instagram-watch-history/issues",
+  "type": "module",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": { "instagram-watch-history": "dist/cli.js" },
+  "files": ["dist"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/index.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
